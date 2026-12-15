@@ -7,7 +7,7 @@ on:
 
 jobs:
   apk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Recuperer le projet
@@ -19,9 +19,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Installer SDK Android
-        run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Configurer Android
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Installer Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -36,3 +37,4 @@ jobs:
         with:
           name: Replique-Spider-APK
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
