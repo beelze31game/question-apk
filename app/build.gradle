@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'fr.replique.spider'
+ compileSdk 35
+ defaultConfig { applicationId 'fr.replique.spider'; minSdk 23; targetSdk 34; versionCode 1; versionName '2.0' }
+}
